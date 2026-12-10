@@ -1,0 +1,150 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (property(); as propertyRef) {
+      <div>
+        <h2 data-cy="propertyDetailsHeading"><span jhiTranslate="alwifaqRealEstateAgencyApp.property.detail.title">Property</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ propertyRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.reference">Reference</span></dt>
+          <dd>
+            <span>{{ propertyRef.reference }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.title">Title</span></dt>
+          <dd>
+            <span>{{ propertyRef.title }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.description">Description</span></dt>
+          <dd>
+            <span>{{ propertyRef.description }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.offerType">Offer Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'alwifaqRealEstateAgencyApp.OfferType.' + (propertyRef.offerType ?? 'null')">{{
+              { null: '', SALE: 'SALE', RENTAL: 'RENTAL' }[propertyRef.offerType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.propertyType">Property Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'alwifaqRealEstateAgencyApp.PropertyType.' + (propertyRef.propertyType ?? 'null')">{{
+              {
+                null: '',
+                APARTMENT: 'APARTMENT',
+                STUDIO: 'STUDIO',
+                VILLA: 'VILLA',
+                COMMERCIAL_PREMISES: 'COMMERCIAL_PREMISES',
+                SHOP: 'SHOP',
+                AGRICULTURAL_LAND: 'AGRICULTURAL_LAND',
+                RESIDENTIAL_LAND: 'RESIDENTIAL_LAND',
+              }[propertyRef.propertyType ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.price">Price</span></dt>
+          <dd>
+            <span>{{ propertyRef.price }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.area">Area</span></dt>
+          <dd>
+            <span>{{ propertyRef.area }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.bedroomCount">Bedroom Count</span></dt>
+          <dd>
+            <span>{{ propertyRef.bedroomCount }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.address">Address</span></dt>
+          <dd>
+            <span>{{ propertyRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.latitude">Latitude</span></dt>
+          <dd>
+            <span>{{ propertyRef.latitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.longitude">Longitude</span></dt>
+          <dd>
+            <span>{{ propertyRef.longitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.publicationStatus">Publication Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'alwifaqRealEstateAgencyApp.PublicationStatus.' + (propertyRef.publicationStatus ?? 'null')">{{
+              { null: '', DRAFT: 'DRAFT', PUBLISHED: 'PUBLISHED', HIDDEN: 'HIDDEN' }[propertyRef.publicationStatus ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.availabilityStatus">Availability Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'alwifaqRealEstateAgencyApp.AvailabilityStatus.' + (propertyRef.availabilityStatus ?? 'null')">{{
+              { null: '', AVAILABLE: 'AVAILABLE', RESERVED: 'RESERVED', SOLD: 'SOLD', RENTED: 'RENTED' }[
+                propertyRef.availabilityStatus ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.featured">Featured</span></dt>
+          <dd>
+            <span>{{ propertyRef.featured }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.viewCount">View Count</span></dt>
+          <dd>
+            <span>{{ propertyRef.viewCount }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ propertyRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.publishedAt">Published At</span></dt>
+          <dd>
+            <span>{{ propertyRef.publishedAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.updatedAt">Updated At</span></dt>
+          <dd>
+            <span>{{ propertyRef.updatedAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.city">City</span></dt>
+          <dd>
+            @if (property()!.city) {
+              <div>
+                <a [routerLink]="['/city', property()!.city?.id, 'view']">{{ propertyRef.city?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.district">District</span></dt>
+          <dd>
+            @if (property()!.district) {
+              <div>
+                <a [routerLink]="['/district', property()!.district?.id, 'view']">{{ propertyRef.district?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.createdBy">Created By</span></dt>
+          <dd>
+            <span>{{ propertyRef.createdBy?.login }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.property.amenity">Amenity</span></dt>
+          <dd>
+            @for (amenity of propertyRef.amenities; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/amenity', amenity.id, 'view']">{{ amenity?.label }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/property', propertyRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

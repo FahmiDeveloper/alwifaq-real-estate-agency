@@ -1,0 +1,21 @@
+{
+  "annotations": {
+    "changelogDate": "20261210150810"
+  },
+  "applications": ["AlwifaqRealEstateAgency"],
+  "documentation": "ENTITIES",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"],
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRulesMinlength": "2"
+    }
+  ],
+  "name": "City",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

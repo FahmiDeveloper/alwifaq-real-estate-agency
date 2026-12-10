@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (inquiry(); as inquiryRef) {
+      <div>
+        <h2 data-cy="inquiryDetailsHeading"><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.detail.title">Inquiry</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ inquiryRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.message">Message</span></dt>
+          <dd>
+            <span>{{ inquiryRef.message }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.source">Source</span></dt>
+          <dd>
+            <span [jhiTranslate]="'alwifaqRealEstateAgencyApp.InquirySource.' + (inquiryRef.source ?? 'null')">{{
+              { null: '', WEBSITE: 'WEBSITE', PHONE: 'PHONE', WHATSAPP: 'WHATSAPP', AGENCY: 'AGENCY' }[inquiryRef.source ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.status">Status</span></dt>
+          <dd>
+            <span [jhiTranslate]="'alwifaqRealEstateAgencyApp.InquiryStatus.' + (inquiryRef.status ?? 'null')">{{
+              { null: '', NEW: 'NEW', IN_PROGRESS: 'IN_PROGRESS', PROCESSED: 'PROCESSED' }[inquiryRef.status ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.privateNote">Private Note</span></dt>
+          <dd>
+            <span>{{ inquiryRef.privateNote }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.createdAt">Created At</span></dt>
+          <dd>
+            <span>{{ inquiryRef.createdAt | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.client">Client</span></dt>
+          <dd>
+            @if (inquiry()!.client) {
+              <div>
+                <a [routerLink]="['/client', inquiry()!.client?.id, 'view']">{{ inquiryRef.client?.name }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.property">Property</span></dt>
+          <dd>
+            @if (inquiry()!.property) {
+              <div>
+                <a [routerLink]="['/property', inquiry()!.property?.id, 'view']">{{ inquiryRef.property?.reference }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.enteredBy">Entered By</span></dt>
+          <dd>
+            <span>{{ inquiryRef.enteredBy?.login }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.inquiry.processedBy">Processed By</span></dt>
+          <dd>
+            <span>{{ inquiryRef.processedBy?.login }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/inquiry', inquiryRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

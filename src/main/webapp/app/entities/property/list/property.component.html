@@ -1,0 +1,299 @@
+<div>
+  <h2 id="page-heading" data-cy="PropertyHeading">
+    <span jhiTranslate="alwifaqRealEstateAgencyApp.property.home.title">Properties</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="alwifaqRealEstateAgencyApp.property.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-property"
+        [routerLink]="['/property/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="alwifaqRealEstateAgencyApp.property.home.createLabel">Create a new Property</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (properties().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="alwifaqRealEstateAgencyApp.property.home.notFound">No Properties found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="reference">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.reference">Reference</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="title">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.title">Title</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="description">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.description">Description</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="offerType">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.offerType">Offer Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="propertyType">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.propertyType">Property Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="price">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.price">Price</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="area">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.area">Area</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="bedroomCount">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.bedroomCount">Bedroom Count</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="latitude">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.latitude">Latitude</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="longitude">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.longitude">Longitude</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="publicationStatus">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.publicationStatus">Publication Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="availabilityStatus">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.availabilityStatus">Availability Status</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="featured">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.featured">Featured</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="viewCount">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.viewCount">View Count</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdAt">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.createdAt">Created At</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="publishedAt">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.publishedAt">Published At</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="updatedAt">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.updatedAt">Updated At</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="city.name">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.city">City</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="district.name">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.district">District</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="createdBy.login">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.property.createdBy">Created By</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (property of properties(); track trackId(property)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/property', property.id, 'view']">{{ property.id }}</a>
+              </td>
+              <td>{{ property.reference }}</td>
+              <td>{{ property.title }}</td>
+              <td>{{ property.description }}</td>
+              <td [jhiTranslate]="'alwifaqRealEstateAgencyApp.OfferType.' + (property.offerType ?? 'null')">
+                {{ { null: '', SALE: 'SALE', RENTAL: 'RENTAL' }[property.offerType ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'alwifaqRealEstateAgencyApp.PropertyType.' + (property.propertyType ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    APARTMENT: 'APARTMENT',
+                    STUDIO: 'STUDIO',
+                    VILLA: 'VILLA',
+                    COMMERCIAL_PREMISES: 'COMMERCIAL_PREMISES',
+                    SHOP: 'SHOP',
+                    AGRICULTURAL_LAND: 'AGRICULTURAL_LAND',
+                    RESIDENTIAL_LAND: 'RESIDENTIAL_LAND',
+                  }[property.propertyType ?? 'null']
+                }}
+              </td>
+              <td>{{ property.price }}</td>
+              <td>{{ property.area }}</td>
+              <td>{{ property.bedroomCount }}</td>
+              <td>{{ property.address }}</td>
+              <td>{{ property.latitude }}</td>
+              <td>{{ property.longitude }}</td>
+              <td [jhiTranslate]="'alwifaqRealEstateAgencyApp.PublicationStatus.' + (property.publicationStatus ?? 'null')">
+                {{ { null: '', DRAFT: 'DRAFT', PUBLISHED: 'PUBLISHED', HIDDEN: 'HIDDEN' }[property.publicationStatus ?? 'null'] }}
+              </td>
+              <td [jhiTranslate]="'alwifaqRealEstateAgencyApp.AvailabilityStatus.' + (property.availabilityStatus ?? 'null')">
+                {{
+                  { null: '', AVAILABLE: 'AVAILABLE', RESERVED: 'RESERVED', SOLD: 'SOLD', RENTED: 'RENTED' }[
+                    property.availabilityStatus ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ property.featured }}</td>
+              <td>{{ property.viewCount }}</td>
+              <td>{{ property.createdAt | formatMediumDatetime }}</td>
+              <td>{{ property.publishedAt | formatMediumDatetime }}</td>
+              <td>{{ property.updatedAt | formatMediumDatetime }}</td>
+              <td>
+                @if (property.city) {
+                  <div>
+                    <a [routerLink]="['/city', property.city.id, 'view']">{{ property.city.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (property.district) {
+                  <div>
+                    <a [routerLink]="['/district', property.district.id, 'view']">{{ property.district.name }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                {{ property.createdBy?.login }}
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/property', property.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/property', property.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(property)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (properties().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,10 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "PublicationStatus": {
+      "null": "",
+      "DRAFT": "DRAFT",
+      "PUBLISHED": "PUBLISHED",
+      "HIDDEN": "HIDDEN"
+    }
+  }
+}

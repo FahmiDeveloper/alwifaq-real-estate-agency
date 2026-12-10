@@ -1,0 +1,222 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-media-heading" data-cy="MediaCreateUpdateHeading" jhiTranslate="alwifaqRealEstateAgencyApp.media.home.createOrEditLabel">
+        Create or edit a Media
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="alwifaqRealEstateAgencyApp.media.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let typeRef = editForm.get('type')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_type" jhiTranslate="alwifaqRealEstateAgencyApp.media.type">Type</label>
+          <select class="form-control" name="type" formControlName="type" id="field_type" data-cy="type">
+            <option [ngValue]="null">{{ 'alwifaqRealEstateAgencyApp.MediaType.null' | translate }}</option>
+            @for (mediaType of mediaTypeValues; track $index) {
+              <option [value]="mediaType">{{ 'alwifaqRealEstateAgencyApp.MediaType.' + mediaType | translate }}</option>
+            }
+          </select>
+          @if (typeRef.invalid && (typeRef.dirty || typeRef.touched)) {
+            <div>
+              @if (editForm.get('type')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let urlRef = editForm.get('url')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_url" jhiTranslate="alwifaqRealEstateAgencyApp.media.url">Url</label>
+          <input type="text" class="form-control" name="url" id="field_url" data-cy="url" formControlName="url" />
+          @if (urlRef.invalid && (urlRef.dirty || urlRef.touched)) {
+            <div>
+              @if (editForm.get('url')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('url')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '300' }"
+                  >This field cannot be longer than 300 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let thumbnailUrlRef = editForm.get('thumbnailUrl')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_thumbnailUrl" jhiTranslate="alwifaqRealEstateAgencyApp.media.thumbnailUrl"
+            >Thumbnail Url</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="thumbnailUrl"
+            id="field_thumbnailUrl"
+            data-cy="thumbnailUrl"
+            formControlName="thumbnailUrl"
+          />
+          @if (thumbnailUrlRef.invalid && (thumbnailUrlRef.dirty || thumbnailUrlRef.touched)) {
+            <div>
+              @if (editForm.get('thumbnailUrl')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('thumbnailUrl')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '300' }"
+                  >This field cannot be longer than 300 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let displayOrderRef = editForm.get('displayOrder')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_displayOrder" jhiTranslate="alwifaqRealEstateAgencyApp.media.displayOrder"
+            >Display Order</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="displayOrder"
+            id="field_displayOrder"
+            data-cy="displayOrder"
+            formControlName="displayOrder"
+          />
+          @if (displayOrderRef.invalid && (displayOrderRef.dirty || displayOrderRef.touched)) {
+            <div>
+              @if (editForm.get('displayOrder')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('displayOrder')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('displayOrder')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let isPrimaryRef = editForm.get('isPrimary')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_isPrimary" jhiTranslate="alwifaqRealEstateAgencyApp.media.isPrimary">Is Primary</label>
+          <input type="checkbox" class="form-check" name="isPrimary" id="field_isPrimary" data-cy="isPrimary" formControlName="isPrimary" />
+          @if (isPrimaryRef.invalid && (isPrimaryRef.dirty || isPrimaryRef.touched)) {
+            <div>
+              @if (editForm.get('isPrimary')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let durationSecondsRef = editForm.get('durationSeconds')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_durationSeconds" jhiTranslate="alwifaqRealEstateAgencyApp.media.durationSeconds"
+            >Duration Seconds</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="durationSeconds"
+            id="field_durationSeconds"
+            data-cy="durationSeconds"
+            formControlName="durationSeconds"
+          />
+          @if (durationSecondsRef.invalid && (durationSecondsRef.dirty || durationSecondsRef.touched)) {
+            <div>
+              @if (editForm.get('durationSeconds')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '1' }"
+                  >This field should be at least 1.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('durationSeconds')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let sizeBytesRef = editForm.get('sizeBytes')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_sizeBytes" jhiTranslate="alwifaqRealEstateAgencyApp.media.sizeBytes">Size Bytes</label>
+          <input type="number" class="form-control" name="sizeBytes" id="field_sizeBytes" data-cy="sizeBytes" formControlName="sizeBytes" />
+          @if (sizeBytesRef.invalid && (sizeBytesRef.dirty || sizeBytesRef.touched)) {
+            <div>
+              @if (editForm.get('sizeBytes')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('sizeBytes')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_property" jhiTranslate="alwifaqRealEstateAgencyApp.media.property">Property</label>
+          <select
+            class="form-control"
+            id="field_property"
+            data-cy="property"
+            name="property"
+            formControlName="property"
+            [compareWith]="compareProperty"
+          >
+            @if (!editForm.get('property')!.value) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (propertyOption of propertiesSharedCollection; track $index) {
+              <option [ngValue]="propertyOption">{{ propertyOption.reference }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['property'])!.invalid && (editForm.get(['property'])!.dirty || editForm.get(['property'])!.touched)) {
+          <div>
+            @if (editForm.get(['property'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

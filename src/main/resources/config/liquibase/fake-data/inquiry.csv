@@ -1,0 +1,11 @@
+id;message;source;status;private_note;created_at;client_id
+1;../fake-data/blob/hipster.txt;PHONE;PROCESSED;../fake-data/blob/hipster.txt;2026-12-09T20:45:45;1
+2;../fake-data/blob/hipster.txt;WHATSAPP;NEW;../fake-data/blob/hipster.txt;2026-12-09T19:10:44;2
+3;../fake-data/blob/hipster.txt;AGENCY;NEW;../fake-data/blob/hipster.txt;2026-12-09T21:38:50;3
+4;../fake-data/blob/hipster.txt;PHONE;NEW;../fake-data/blob/hipster.txt;2026-12-10T00:59:45;4
+5;../fake-data/blob/hipster.txt;WEBSITE;PROCESSED;../fake-data/blob/hipster.txt;2026-12-10T12:33:17;5
+6;../fake-data/blob/hipster.txt;WEBSITE;PROCESSED;../fake-data/blob/hipster.txt;2026-12-10T02:01:18;6
+7;../fake-data/blob/hipster.txt;WEBSITE;PROCESSED;../fake-data/blob/hipster.txt;2026-12-10T11:00:18;7
+8;../fake-data/blob/hipster.txt;AGENCY;IN_PROGRESS;../fake-data/blob/hipster.txt;2026-12-10T07:27:43;8
+9;../fake-data/blob/hipster.txt;WHATSAPP;NEW;../fake-data/blob/hipster.txt;2026-12-09T16:22:19;9
+10;../fake-data/blob/hipster.txt;WHATSAPP;NEW;../fake-data/blob/hipster.txt;2026-12-10T01:11:14;10

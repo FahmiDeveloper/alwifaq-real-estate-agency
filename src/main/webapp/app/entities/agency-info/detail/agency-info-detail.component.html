@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (agencyInfo(); as agencyInfoRef) {
+      <div>
+        <h2 data-cy="agencyInfoDetailsHeading">
+          <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.detail.title">Agency Info</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.name">Name</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.logoUrl">Logo Url</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.logoUrl }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.headerPhotoUrl">Header Photo Url</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.headerPhotoUrl }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.phone">Phone</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.phone }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.whatsappNumber">Whatsapp Number</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.whatsappNumber }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.address">Address</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.address }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.openingHours">Opening Hours</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.openingHours }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.aboutText">About Text</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.aboutText }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.latitude">Latitude</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.latitude }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.longitude">Longitude</span></dt>
+          <dd>
+            <span>{{ agencyInfoRef.longitude }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/agency-info', agencyInfoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

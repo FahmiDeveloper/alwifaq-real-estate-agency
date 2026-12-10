@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20261210151010"
+  },
+  "applications": ["AlwifaqRealEstateAgency"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "label",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"],
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRulesMinlength": "2"
+    }
+  ],
+  "name": "Amenity",
+  "relationships": [
+    {
+      "otherEntityName": "property",
+      "otherEntityRelationshipName": "amenity",
+      "relationshipName": "property",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

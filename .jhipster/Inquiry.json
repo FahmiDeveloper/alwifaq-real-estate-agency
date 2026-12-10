@@ -1,0 +1,72 @@
+{
+  "annotations": {
+    "changelogDate": "20261210151410"
+  },
+  "applications": ["AlwifaqRealEstateAgency"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "message",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "source",
+      "fieldType": "InquirySource",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "WEBSITE,PHONE,WHATSAPP,AGENCY"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "InquiryStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "NEW,IN_PROGRESS,PROCESSED"
+    },
+    {
+      "fieldName": "privateNote",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "createdAt",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Inquiry",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "client",
+      "relationshipName": "client",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "reference",
+      "otherEntityName": "property",
+      "relationshipName": "property",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "enteredBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipWithBuiltInEntity": true
+    },
+    {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "processedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipWithBuiltInEntity": true
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

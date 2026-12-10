@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Property.
+    -->
+    <changeSet id="20261210151110-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="city_id"
+                                 baseTableName="property"
+                                 constraintName="fk_property__city_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="city"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="district_id"
+                                 baseTableName="property"
+                                 constraintName="fk_property__district_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="district"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="created_by_id"
+                                 baseTableName="property"
+                                 constraintName="fk_property__created_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="property_id"
+                                 baseTableName="rel_property__amenity"
+                                 constraintName="fk_rel_property__amenity__property_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="property"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="amenity_id"
+                                 baseTableName="rel_property__amenity"
+                                 constraintName="fk_rel_property__amenity__amenity_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="amenity"
+                                 />
+    </changeSet>
+</databaseChangeLog>

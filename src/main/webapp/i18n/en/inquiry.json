@@ -1,0 +1,32 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "inquiry": {
+      "home": {
+        "title": "Inquiries",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Inquiry",
+        "createOrEditLabel": "Create or edit a Inquiry",
+        "notFound": "No Inquiries found"
+      },
+      "created": "A new Inquiry is created with identifier {{ param }}",
+      "updated": "A Inquiry is updated with identifier {{ param }}",
+      "deleted": "A Inquiry is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Inquiry {{ id }}?"
+      },
+      "detail": {
+        "title": "Inquiry"
+      },
+      "id": "ID",
+      "message": "Message",
+      "source": "Source",
+      "status": "Status",
+      "privateNote": "Private Note",
+      "createdAt": "Created At",
+      "client": "Client",
+      "property": "Property",
+      "enteredBy": "Entered By",
+      "processedBy": "Processed By"
+    }
+  }
+}

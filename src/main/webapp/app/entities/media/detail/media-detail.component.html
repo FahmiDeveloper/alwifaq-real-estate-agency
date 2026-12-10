@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (media(); as mediaRef) {
+      <div>
+        <h2 data-cy="mediaDetailsHeading"><span jhiTranslate="alwifaqRealEstateAgencyApp.media.detail.title">Media</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ mediaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.media.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'alwifaqRealEstateAgencyApp.MediaType.' + (mediaRef.type ?? 'null')">{{
+              { null: '', PHOTO: 'PHOTO', VIDEO: 'VIDEO' }[mediaRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.media.url">Url</span></dt>
+          <dd>
+            <span>{{ mediaRef.url }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.media.thumbnailUrl">Thumbnail Url</span></dt>
+          <dd>
+            <span>{{ mediaRef.thumbnailUrl }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.media.displayOrder">Display Order</span></dt>
+          <dd>
+            <span>{{ mediaRef.displayOrder }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.media.isPrimary">Is Primary</span></dt>
+          <dd>
+            <span>{{ mediaRef.isPrimary }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.media.durationSeconds">Duration Seconds</span></dt>
+          <dd>
+            <span>{{ mediaRef.durationSeconds }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.media.sizeBytes">Size Bytes</span></dt>
+          <dd>
+            <span>{{ mediaRef.sizeBytes }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.media.property">Property</span></dt>
+          <dd>
+            @if (media()!.property) {
+              <div>
+                <a [routerLink]="['/property', media()!.property?.id, 'view']">{{ mediaRef.property?.reference }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/media', mediaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

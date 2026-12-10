@@ -1,0 +1,45 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "property": {
+      "home": {
+        "title": "Properties",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Property",
+        "createOrEditLabel": "Create or edit a Property",
+        "notFound": "No Properties found"
+      },
+      "created": "A new Property is created with identifier {{ param }}",
+      "updated": "A Property is updated with identifier {{ param }}",
+      "deleted": "A Property is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Property {{ id }}?"
+      },
+      "detail": {
+        "title": "Property"
+      },
+      "id": "ID",
+      "reference": "Reference",
+      "title": "Title",
+      "description": "Description",
+      "offerType": "Offer Type",
+      "propertyType": "Property Type",
+      "price": "Price",
+      "area": "Area",
+      "bedroomCount": "Bedroom Count",
+      "address": "Address",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "publicationStatus": "Publication Status",
+      "availabilityStatus": "Availability Status",
+      "featured": "Featured",
+      "viewCount": "View Count",
+      "createdAt": "Created At",
+      "publishedAt": "Published At",
+      "updatedAt": "Updated At",
+      "city": "City",
+      "district": "District",
+      "createdBy": "Created By",
+      "amenity": "Amenity"
+    }
+  }
+}

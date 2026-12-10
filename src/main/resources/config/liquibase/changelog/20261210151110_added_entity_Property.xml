@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity Property.
+    -->
+    <changeSet id="20261210151110-1" author="jhipster">
+        <createTable tableName="property">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="reference" type="varchar(20)">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_property__reference" />
+            </column>
+            <column name="title" type="varchar(200)">
+                <constraints nullable="false" />
+            </column>
+            <column name="description" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="offer_type" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="property_type" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="price" type="decimal(21,2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="area" type="double">
+                <constraints nullable="true" />
+            </column>
+            <column name="bedroom_count" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="address" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="latitude" type="double">
+                <constraints nullable="true" />
+            </column>
+            <column name="longitude" type="double">
+                <constraints nullable="true" />
+            </column>
+            <column name="publication_status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="availability_status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="featured" type="boolean">
+                <constraints nullable="false" />
+            </column>
+            <column name="view_count" type="integer">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_at" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="published_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="updated_at" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="city_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="district_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="property" columnName="created_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="property" columnName="published_at" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="property" columnName="updated_at" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <changeSet id="20261210151110-1-relations" author="jhipster">
+
+        <createTable tableName="rel_property__amenity">
+            <column name="amenity_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="property_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey columnNames="property_id, amenity_id" tableName="rel_property__amenity"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20261210151110-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/property.csv"
+                  separator=";"
+                  tableName="property"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="reference" type="string"/>
+            <column name="title" type="string"/>
+            <column name="description" type="clob"/>
+            <column name="offer_type" type="string"/>
+            <column name="property_type" type="string"/>
+            <column name="price" type="numeric"/>
+            <column name="area" type="numeric"/>
+            <column name="bedroom_count" type="numeric"/>
+            <column name="address" type="string"/>
+            <column name="latitude" type="numeric"/>
+            <column name="longitude" type="numeric"/>
+            <column name="publication_status" type="string"/>
+            <column name="availability_status" type="string"/>
+            <column name="featured" type="boolean"/>
+            <column name="view_count" type="numeric"/>
+            <column name="created_at" type="date"/>
+            <column name="published_at" type="date"/>
+            <column name="updated_at" type="date"/>
+            <column name="city_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

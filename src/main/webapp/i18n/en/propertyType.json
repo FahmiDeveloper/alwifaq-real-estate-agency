@@ -1,0 +1,14 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "PropertyType": {
+      "null": "",
+      "APARTMENT": "APARTMENT",
+      "STUDIO": "STUDIO",
+      "VILLA": "VILLA",
+      "COMMERCIAL_PREMISES": "COMMERCIAL_PREMISES",
+      "SHOP": "SHOP",
+      "AGRICULTURAL_LAND": "AGRICULTURAL_LAND",
+      "RESIDENTIAL_LAND": "RESIDENTIAL_LAND"
+    }
+  }
+}

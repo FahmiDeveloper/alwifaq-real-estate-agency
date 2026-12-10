@@ -1,0 +1,147 @@
+<div>
+  <h2 id="page-heading" data-cy="MediaHeading">
+    <span jhiTranslate="alwifaqRealEstateAgencyApp.media.home.title">Media</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="alwifaqRealEstateAgencyApp.media.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-media"
+        [routerLink]="['/media/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="alwifaqRealEstateAgencyApp.media.home.createLabel">Create a new Media</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (media().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="alwifaqRealEstateAgencyApp.media.home.notFound">No Media found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="type">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.media.type">Type</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="url">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.media.url">Url</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="thumbnailUrl">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.media.thumbnailUrl">Thumbnail Url</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="displayOrder">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.media.displayOrder">Display Order</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="isPrimary">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.media.isPrimary">Is Primary</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="durationSeconds">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.media.durationSeconds">Duration Seconds</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sizeBytes">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.media.sizeBytes">Size Bytes</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="property.reference">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.media.property">Property</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (media of media(); track trackId(media)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/media', media.id, 'view']">{{ media.id }}</a>
+              </td>
+              <td [jhiTranslate]="'alwifaqRealEstateAgencyApp.MediaType.' + (media.type ?? 'null')">
+                {{ { null: '', PHOTO: 'PHOTO', VIDEO: 'VIDEO' }[media.type ?? 'null'] }}
+              </td>
+              <td>{{ media.url }}</td>
+              <td>{{ media.thumbnailUrl }}</td>
+              <td>{{ media.displayOrder }}</td>
+              <td>{{ media.isPrimary }}</td>
+              <td>{{ media.durationSeconds }}</td>
+              <td>{{ media.sizeBytes }}</td>
+              <td>
+                @if (media.property) {
+                  <div>
+                    <a [routerLink]="['/property', media.property.id, 'view']">{{ media.property.reference }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/media', media.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/media', media.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(media)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

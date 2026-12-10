@@ -1,0 +1,11 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "AvailabilityStatus": {
+      "null": "",
+      "AVAILABLE": "AVAILABLE",
+      "RESERVED": "RESERVED",
+      "SOLD": "SOLD",
+      "RENTED": "RENTED"
+    }
+  }
+}

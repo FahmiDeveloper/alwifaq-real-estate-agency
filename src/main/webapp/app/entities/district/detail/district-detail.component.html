@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (district(); as districtRef) {
+      <div>
+        <h2 data-cy="districtDetailsHeading"><span jhiTranslate="alwifaqRealEstateAgencyApp.district.detail.title">District</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ districtRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.district.name">Name</span></dt>
+          <dd>
+            <span>{{ districtRef.name }}</span>
+          </dd>
+          <dt><span jhiTranslate="alwifaqRealEstateAgencyApp.district.city">City</span></dt>
+          <dd>
+            @if (district()!.city) {
+              <div>
+                <a [routerLink]="['/city', district()!.city?.id, 'view']">{{ districtRef.city?.name }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/district', districtRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

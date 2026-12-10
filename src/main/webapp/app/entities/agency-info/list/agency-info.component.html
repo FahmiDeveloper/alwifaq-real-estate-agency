@@ -1,0 +1,156 @@
+<div>
+  <h2 id="page-heading" data-cy="AgencyInfoHeading">
+    <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.home.title">Agency Infos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-agency-info"
+        [routerLink]="['/agency-info/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.home.createLabel">Create a new Agency Info</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (agencyInfos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.home.notFound">No Agency Infos found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="name">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.name">Name</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="logoUrl">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.logoUrl">Logo Url</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="headerPhotoUrl">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.headerPhotoUrl">Header Photo Url</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="phone">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.phone">Phone</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="whatsappNumber">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.whatsappNumber">Whatsapp Number</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="address">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.address">Address</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="openingHours">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.openingHours">Opening Hours</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="aboutText">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.aboutText">About Text</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="latitude">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.latitude">Latitude</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="longitude">
+              <div class="d-flex">
+                <span jhiTranslate="alwifaqRealEstateAgencyApp.agencyInfo.longitude">Longitude</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (agencyInfo of agencyInfos(); track trackId(agencyInfo)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/agency-info', agencyInfo.id, 'view']">{{ agencyInfo.id }}</a>
+              </td>
+              <td>{{ agencyInfo.name }}</td>
+              <td>{{ agencyInfo.logoUrl }}</td>
+              <td>{{ agencyInfo.headerPhotoUrl }}</td>
+              <td>{{ agencyInfo.phone }}</td>
+              <td>{{ agencyInfo.whatsappNumber }}</td>
+              <td>{{ agencyInfo.address }}</td>
+              <td>{{ agencyInfo.openingHours }}</td>
+              <td>{{ agencyInfo.aboutText }}</td>
+              <td>{{ agencyInfo.latitude }}</td>
+              <td>{{ agencyInfo.longitude }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/agency-info', agencyInfo.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/agency-info', agencyInfo.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(agencyInfo)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

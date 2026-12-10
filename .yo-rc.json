@@ -1,0 +1,19 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "AlwifaqRealEstateAgency",
+    "buildTool": "maven",
+    "cacheProvider": "ehcache",
+    "clientFramework": "angular",
+    "entities": ["City", "District", "Amenity", "Property", "Media", "Client", "Inquiry", "AgencyInfo"],
+    "jhipsterVersion": "8.11.0",
+    "jwtSecretKey": "MzMzYjcwOTliMzQwZWU3MmViMjc3MTg0Y2ZjNGFmNzU3ODhiMTM5OTNlODNlNGQ5YjVhOWMzZTdlMTM0YWE2MTliZmNiMjI0ZTc2YzZiMzg4ZGFhN2Y1MGQ4MTg2NmRiYjEzZGEyYjdmNjE5OTZiNGM0Zjk0ZTVjOWFjYjBjNDk=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1796915710000,
+    "nativeLanguage": "en",
+    "packageName": "com.alwifaq.agency",
+    "prodDatabaseType": "postgresql",
+    "testFrameworks": []
+  }
+}

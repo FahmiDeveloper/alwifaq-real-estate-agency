@@ -1,0 +1,9 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "OfferType": {
+      "null": "",
+      "SALE": "SALE",
+      "RENTAL": "RENTAL"
+    }
+  }
+}

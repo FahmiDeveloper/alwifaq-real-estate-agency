@@ -1,0 +1,10 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "InquiryStatus": {
+      "null": "",
+      "NEW": "NEW",
+      "IN_PROGRESS": "IN_PROGRESS",
+      "PROCESSED": "PROCESSED"
+    }
+  }
+}

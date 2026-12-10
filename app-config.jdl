@@ -1,0 +1,182 @@
+/**************************************************************************
+ * ALWIFAQ REAL ESTATE AGENCY
+ * Full model (all phases in one file)
+ * JHipster 8.11.0
+ **************************************************************************/
+
+application {
+  config {
+    baseName AlwifaqRealEstateAgency,
+    applicationType monolith
+    authenticationType jwt
+    packageName com.alwifaq.agency
+    prodDatabaseType postgresql
+    cacheProvider ehcache
+    buildTool maven
+    clientFramework angular
+    testFrameworks []
+  }
+  entities *
+}
+
+/**************************************************************************
+ * ENUMS
+ **************************************************************************/
+
+enum OfferType {
+  SALE,
+  RENTAL
+}
+
+enum PropertyType {
+  APARTMENT,
+  STUDIO,
+  VILLA,
+  COMMERCIAL_PREMISES,
+  SHOP,
+  AGRICULTURAL_LAND,
+  RESIDENTIAL_LAND
+}
+
+enum PublicationStatus {
+  DRAFT,
+  PUBLISHED,
+  HIDDEN
+}
+
+enum AvailabilityStatus {
+  AVAILABLE,
+  RESERVED,
+  SOLD,
+  RENTED
+}
+
+enum MediaType {
+  PHOTO,
+  VIDEO
+}
+
+enum InquiryStatus {
+  NEW,
+  IN_PROGRESS,
+  PROCESSED
+}
+
+enum InquirySource {
+  WEBSITE,
+  PHONE,
+  WHATSAPP,
+  AGENCY
+}
+
+/**************************************************************************
+ * ENTITIES
+ **************************************************************************/
+
+entity City {
+  name String required unique minlength(2) maxlength(100)
+}
+
+entity District {
+  name String required minlength(2) maxlength(100)
+}
+
+entity Amenity {
+  label String required unique minlength(2) maxlength(100)
+}
+
+entity Property {
+  reference String unique maxlength(20),
+  title String required minlength(2) maxlength(200),
+  description TextBlob,
+  offerType OfferType required,
+  propertyType PropertyType required,
+  price BigDecimal required min(0),
+  area Double min(0),
+  bedroomCount Integer min(0),
+  address String maxlength(255),
+  latitude Double min(-90) max(90),
+  longitude Double min(-180) max(180),
+  publicationStatus PublicationStatus required,
+  availabilityStatus AvailabilityStatus required,
+  featured Boolean required,
+  viewCount Integer required min(0),
+  createdAt Instant required,
+  publishedAt Instant,
+  updatedAt Instant
+}
+
+entity Media {
+  type MediaType required,
+  url String required maxlength(300),
+  thumbnailUrl String required maxlength(300),
+  displayOrder Integer required min(0),
+  isPrimary Boolean required,
+  durationSeconds Integer min(1),
+  sizeBytes Long min(0)
+}
+
+entity Client {
+  name String required minlength(2) maxlength(100),
+  phone String required unique pattern(/^\+?[0-9]{8,15}$/),
+  email String maxlength(150),
+  createdAt Instant required
+}
+
+entity Inquiry {
+  message TextBlob,
+  source InquirySource required,
+  status InquiryStatus required,
+  privateNote TextBlob,
+  createdAt Instant required
+}
+
+entity AgencyInfo {
+  name String required maxlength(150),
+  logoUrl String maxlength(300),
+  headerPhotoUrl String maxlength(300),
+  phone String maxlength(20),
+  whatsappNumber String maxlength(20),
+  address String maxlength(255),
+  openingHours TextBlob,
+  aboutText TextBlob,
+  latitude Double min(-90) max(90),
+  longitude Double min(-180) max(180)
+}
+
+/**************************************************************************
+ * RELATIONSHIPS
+ **************************************************************************/
+
+relationship ManyToOne {
+
+  District{city(name) required} to City
+
+  Property{city(name) required} to City
+  Property{district(name)} to District
+  Property{createdBy(login)} to User with builtInEntity
+
+  Media{property(reference) required} to Property
+
+  Inquiry{client(name) required} to Client
+  Inquiry{property(reference)} to Property
+  Inquiry{enteredBy(login)} to User with builtInEntity
+  Inquiry{processedBy(login)} to User with builtInEntity
+}
+
+relationship ManyToMany {
+
+  Property{amenity(label)} to Amenity{property}
+}
+
+/**************************************************************************
+ * OPTIONS
+ **************************************************************************/
+
+dto * with mapstruct
+
+service * with serviceClass
+
+paginate Property, Inquiry, Client with pagination
+
+filter Property, Media, Inquiry, District

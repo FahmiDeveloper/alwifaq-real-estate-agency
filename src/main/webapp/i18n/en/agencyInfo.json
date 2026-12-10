@@ -1,0 +1,33 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "agencyInfo": {
+      "home": {
+        "title": "Agency Infos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Agency Info",
+        "createOrEditLabel": "Create or edit a Agency Info",
+        "notFound": "No Agency Infos found"
+      },
+      "created": "A new Agency Info is created with identifier {{ param }}",
+      "updated": "A Agency Info is updated with identifier {{ param }}",
+      "deleted": "A Agency Info is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Agency Info {{ id }}?"
+      },
+      "detail": {
+        "title": "Agency Info"
+      },
+      "id": "ID",
+      "name": "Name",
+      "logoUrl": "Logo Url",
+      "headerPhotoUrl": "Header Photo Url",
+      "phone": "Phone",
+      "whatsappNumber": "Whatsapp Number",
+      "address": "Address",
+      "openingHours": "Opening Hours",
+      "aboutText": "About Text",
+      "latitude": "Latitude",
+      "longitude": "Longitude"
+    }
+  }
+}

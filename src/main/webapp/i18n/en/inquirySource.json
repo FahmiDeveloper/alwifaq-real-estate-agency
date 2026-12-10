@@ -1,0 +1,11 @@
+{
+  "alwifaqRealEstateAgencyApp": {
+    "InquirySource": {
+      "null": "",
+      "WEBSITE": "WEBSITE",
+      "PHONE": "PHONE",
+      "WHATSAPP": "WHATSAPP",
+      "AGENCY": "AGENCY"
+    }
+  }
+}
