@@ -41,7 +41,6 @@ public class Property implements Serializable {
     @Column(name = "title", length = 200, nullable = false)
     private String title;
 
-    @Lob
     @Column(name = "description")
     private String description;
 
