@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "baseUrl": "src/main/webapp/",
+    "ignoreDeprecations": "5.0",
     "outDir": "./target/out-tsc/root",
     "forceConsistentCasingInFileNames": true,
     "strict": true,

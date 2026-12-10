@@ -48,11 +48,9 @@ public class AgencyInfo implements Serializable {
     @Column(name = "address", length = 255)
     private String address;
 
-    @Lob
     @Column(name = "opening_hours")
     private String openingHours;
 
-    @Lob
     @Column(name = "about_text")
     private String aboutText;
 

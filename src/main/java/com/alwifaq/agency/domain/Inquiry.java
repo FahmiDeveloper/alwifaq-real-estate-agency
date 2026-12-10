@@ -27,7 +27,6 @@ public class Inquiry implements Serializable {
     @Column(name = "id")
     private Long id;
 
-    @Lob
     @Column(name = "message")
     private String message;
 
@@ -41,7 +40,6 @@ public class Inquiry implements Serializable {
     @Column(name = "status", nullable = false)
     private InquiryStatus status;
 
-    @Lob
     @Column(name = "private_note")
     private String privateNote;
 
