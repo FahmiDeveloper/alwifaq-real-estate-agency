@@ -105,3 +105,8 @@ jhipster:
 # ===================================================================
 
 # application:
+
+webpush:
+  public-key: 'BBQltv31LY427ibJv9IoKU-N6npXeyU2ONCy6W8b2FGUCoG_A0DeO9ZGoNhHcNIUWUrP76F1QZv5cT2wAUoMtAo'
+  private-key: 'UHJPapMgpKR9ftubv2nr1WraR2FsdMYe-9WIjrPIyDQ'
+  subject: 'mailto:fehmibouabidi.dev@gmail.com'
